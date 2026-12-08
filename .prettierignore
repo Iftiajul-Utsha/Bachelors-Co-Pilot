@@ -1,0 +1,6 @@
+.claude/
+pnpm-lock.yaml
+skills-lock.json
+dist/
+coverage/
+*.md

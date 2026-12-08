@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets: never commit 
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+cred.txt
+*cred*.txt
+*secret*
+
+# Spreadsheets hold real people's data: keep out of the repo
+*.xlsx
+*.xls
+
+# Vercel / Supabase local state
+.vercel/
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+
+# Agent skills: restored from skills-lock.json with `npx skills install`
+# (about 50 MB of third-party files; the lockfile pins exact commits)
+.claude/skills/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Test artifacts
+test-results/
+playwright-report/
+playwright/.cache/
+.playwright-cli/
+
+# Logs and OS / editor files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+
+# Private project notes and personal data scripts: kept on this PC, never published
+/HANDOFF.md
+/CLAUDE.md
+/CLOUD.md
+/BachelorCopilot_context.md
+/PRODUCT.md
+/DESIGN.md
+/skills-lock.json
+/scripts/private/

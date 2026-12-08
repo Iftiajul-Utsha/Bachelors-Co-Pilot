@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The taka sign (U+09F3) from Noto Sans Bengali, subset to that one glyph (<1 KB). Inter has no ৳. */
+@font-face {
+  font-family: 'Taka';
+  src: url('/fonts/taka-400.woff2') format('woff2');
+  font-weight: 100 549;
+  font-display: swap;
+  unicode-range: U+09F3;
+}
+@font-face {
+  font-family: 'Taka';
+  src: url('/fonts/taka-600.woff2') format('woff2');
+  font-weight: 550 900;
+  font-display: swap;
+  unicode-range: U+09F3;
+}
+
+/*
+ * BachelorCopilot: monochrome glass (see DESIGN.md).
+ * White frosted panes over grey sculpture; one ink pane per screen for the key figure.
+ * Colour only for balances (owes / gets back), always paired with words.
+ */
+@theme inline {
+  --font-sans: 'Taka', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-sans);
+  /* Brand wordmark, mess names, and the italic voice of subtexts, taglines and placeholders. */
+  --font-serif: 'Taka', 'Newsreader Variable', 'Newsreader', Georgia, serif;
+
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+  --color-date: var(--date);
+  --color-date-on-ink: var(--date-on-ink);
+  --color-owes: var(--owes);
+  --color-gets: var(--gets);
+  --color-hairline: var(--hairline);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --background: #e3e4e8;
+  --foreground: #111113;
+  --glass: rgb(255 255 255 / 0.3);
+  --glass-strong: rgb(255 255 255 / 0.55);
+  --hairline: rgb(17 17 19 / 0.08);
+
+  --card: var(--glass);
+  --card-foreground: #111113;
+  --popover: rgb(255 255 255 / 0.9);
+  --popover-foreground: #111113;
+
+  --primary: #111113;
+  --primary-foreground: #f5f5f7;
+  --secondary: rgb(17 17 19 / 0.06);
+  --secondary-foreground: #111113;
+  --muted: rgb(17 17 19 / 0.05);
+  --muted-foreground: #5f5f66;
+  --accent: rgb(17 17 19 / 0.06);
+  --accent-foreground: #111113;
+
+  --ink: #141416;
+  --ink-2: #222226;
+  --on-ink: #f5f5f7;
+  --on-ink-muted: #a1a1a8;
+
+  --owes: #b3261e;
+  --gets: #1d7a4a;
+  --destructive: #b3261e;
+  /* Dates get their own calm indigo so they never read as amounts (owner request, 7 Dec 2026). */
+  --date: #3a49a3;
+  --date-on-ink: #a9b4ff;
+
+  --border: rgb(17 17 19 / 0.1);
+  --input: rgb(17 17 19 / 0.14);
+  --ring: rgb(17 17 19 / 0.35);
+
+  --chart-1: #111113;
+  --chart-2: #5f5f66;
+  --chart-3: #8e8e93;
+  --chart-4: #c7c7cc;
+  --chart-5: #e5e5ea;
+
+  --radius: 0.75rem;
+
+  --sidebar: var(--glass);
+  --sidebar-foreground: #111113;
+  --sidebar-primary: #111113;
+  --sidebar-primary-foreground: #f5f5f7;
+  --sidebar-accent: rgb(17 17 19 / 0.06);
+  --sidebar-accent-foreground: #111113;
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: rgb(17 17 19 / 0.25) transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  ::placeholder {
+    font-family: var(--font-serif);
+    font-style: italic;
+    opacity: 0.55;
+  }
+  ::selection {
+    background: #111113;
+    color: #f5f5f7;
+  }
+  :focus-visible {
+    outline: 2px solid #111113;
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  input[type='date'] {
+    color-scheme: light;
+  }
+}
+
+/* Frosted pane: one elevation (shadow), inner highlight, no outer border. */
+@utility glass {
+  /* Clear glass: a light white veil, strong blur, a bright top edge and a hairline rim. */
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.42), var(--glass) 45%, rgb(255 255 255 / 0.22));
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(255 255 255 / 0.45),
+    0 1px 2px rgb(15 15 20 / 0.03),
+    0 16px 40px -18px rgb(15 15 20 / 0.24);
+}
+@utility glass-strong {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.7), var(--glass-strong));
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  backdrop-filter: blur(34px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    0 1px 2px rgb(15 15 20 / 0.04),
+    0 22px 48px -18px rgb(15 15 20 / 0.3);
+}
+/* The one dark pane per screen: solid black (owner preference, 6 Dec 2026). */
+@utility ink-pane {
+  background: linear-gradient(180deg, var(--ink-2), var(--ink));
+  color: var(--on-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 18px 40px -16px rgb(10 10 12 / 0.55);
+}
+/* Solid black for primary buttons, active nav/tabs and selected chips. */
+@utility ink-glass {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 6px 16px -8px rgb(10 10 12 / 0.5);
+}
+/* The quiet second voice: small serif italic for subtexts, taglines and hints. */
+@utility subtext {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  font-variation-settings: 'opsz' 14;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum', 'cv11';
+}
+
+/* ------------------------------------------------------------------------
+ * Motion. One orchestrated entrance per route; nothing loops except the
+ * sculpture drift. transform / opacity / filter only.
+ * ---------------------------------------------------------------------- */
+/*
+ * Entrance choreography (choreograph skill): plays once per session on the first screen.
+ * Lead pane travels furthest; supporting panes travel less; gaps shrink (0, 45, 85, 120, 150...)
+ * so the group reads as one wave and finishes inside ~300ms of stagger. Later page switches
+ * only cross-fade (html[data-settled] turns entrances off).
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-y, 10px));
+  }
+}
+[data-rise] {
+  animation: rise 520ms var(--ease-out) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+html[data-settled] [data-rise],
+html[data-settled] .bar-grow,
+html[data-settled] .bar-grow-x {
+  animation: none;
+}
+
+/* Chart bars grow from the baseline (transform only). */
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0.04);
+  }
+}
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 700ms var(--ease-out) both;
+}
+@keyframes bar-grow-x {
+  from {
+    transform: scaleX(0.04);
+  }
+}
+.bar-grow-x {
+  transform-origin: left;
+  animation: bar-grow-x 700ms var(--ease-out) both;
+}
+
+@keyframes drift {
+  50% {
+    transform: translate3d(2%, -3%, 0) rotate(6deg) scale(1.04);
+  }
+}
+
+/* Route cross-fade (React Router viewTransition). */
+::view-transition-old(root) {
+  animation: 160ms var(--ease-out) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 260ms var(--ease-out) both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Users who ask for less transparency get solid panes. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: rgb(255 255 255 / 0.92);
+    --glass-strong: rgb(255 255 255 / 0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rise] {
+    animation: fade-only 200ms ease both;
+  }
+  @keyframes fade-only {
+    from {
+      opacity: 0;
+    }
+  }
+  .sculpture *,
+  .bar-grow,
+  .bar-grow-x {
+    animation: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .sculpture,
+  .no-print {
+    display: none !important;
+  }
+  /* Printers skip backgrounds, which would leave the dark card's white text invisible. */
+  .ink-pane {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    background: #fff;
+  }
+  .glass,
+  .glass-strong {
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
